@@ -1,13 +1,12 @@
 import type { Bot, Context } from "grammy/web";
 import type { InlineKeyboardMarkup } from "grammy/types";
+import { escapeHtml } from "./format";
+
+export { escapeHtml } from "./format";
 
 export interface PrivateView {
   text: string;
   reply_markup?: InlineKeyboardMarkup;
-}
-
-export function escapeHtml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
 export function myGoalsCallbackData(dayId: number): string {

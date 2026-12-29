@@ -16,5 +16,15 @@
   ],
   "triggers": {
     "crons": ["*/5 * * * *"]
-  }
+  },
+  "ratelimits": [
+    {
+      "name": "ACTIONS_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 30,
+        "period": 60
+      }
+    }
+  ]
 }
