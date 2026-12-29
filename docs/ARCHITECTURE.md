@@ -196,6 +196,7 @@ Secrets: `BOT_TOKEN`, `WEBHOOK_SECRET`.
 | Versioned settings | Same rule for settings | Updating in place |
 | Cron plus `jobs` table | Free, retryable | Queues, Durable Objects |
 | Store running totals | Allows pruning history | Keeping every day |
+| Bun-only tooling and verification | Bun for packages, scripts, tests and integration harness; `bunx wrangler d1 migrations apply striklyn-db --local` / `d1 execute --local` for real local D1; fake D1 over `bun:sqlite` (migrations applied) in tests; `wrangler types --include-runtime=false` with `@cloudflare/workers-types` | `wrangler dev` and full runtime type generation (require Node's undici dispatcher; return 503 under Bun per `oven-sh/bun#39247`; same finding in `firstbid` docs) |
 
 ## Open before building
 - [x] Ephemeral replies, edits and commands work with the chosen grammY version (1.48.1, `grammy/web`; 7 tests pass)
